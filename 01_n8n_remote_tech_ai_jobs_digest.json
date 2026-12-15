@@ -1,0 +1,76 @@
+{
+  "name": "Daily Remote Tech & AI Jobs Digest (Apify 5-Board Aggregator)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/emavema~remote-jobs-live-aggregator/run-sync-get-dataset-items?token={{$env.APIFY_TOKEN}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"query\":\"python ai\",\"maxJobs\":30}"
+      },
+      "name": "Fetch Remote Jobs (emavema)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.slice(0, 15).map(i => ({json: {summary: `${i.json.title} @ ${i.json.company} (${i.json.salary || 'N/A'}) -> ${i.json.url}`}}));"
+      },
+      "name": "Format Job Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Fetch Remote Jobs (emavema)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Remote Jobs (emavema)": {
+      "main": [
+        [
+          {
+            "node": "Format Job Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
