@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EU-27 VAT &amp; Reverse-Charge Calculator (2026 Rates) + VIES Format Checker</title>
+  <meta name="description" content="Free 2026 EU-27 VAT calculator (Net to Gross & Gross to Net), VAT ID format validator for all 27 member states, and B2B Reverse-Charge invoice text generator." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EU-27 VAT & Reverse-Charge Calculator 2026","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+  <style>
+:root{--bg:#0b1020;--card:#121a2f;--border:#243252;--text:#e8eefc;--muted:#9aa9c9;--blue:#5390ff;--green:#22c55e;--red:#ef4444;--amber:#f59e0b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:24px 20px}
+header{border-bottom:1px solid var(--border);background:#0d1426}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{font-weight:800;font-size:1.1rem;color:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-top:18px}
+label{display:block;font-weight:600;margin:10px 0 6px;font-size:.92rem}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--border);background:#090d19;color:#fff;font-size:.95rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.btn{display:inline-block;padding:10px 16px;border-radius:9px;border:0;font-weight:700;font-size:.92rem;background:var(--blue);color:#fff;cursor:pointer;text-align:center}
+.btn-green{background:#16a34a}.btn:hover{filter:brightness(1.08);text-decoration:none}
+.stat{background:#090d19;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.stat strong{display:block;font-size:1.55rem;color:#fff;margin-top:4px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;font-size:.8rem}
+.ok{background:rgba(34,197,94,.16);color:#86efac;border:1px solid rgba(34,197,94,.4)}
+.bad{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
+pre{background:#090d19;border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;color:#bfe0ff;font-size:.85rem}
+footer{margin-top:40px;padding:18px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.86rem}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">EMAVema Studio</a><div><a href="eu-vat-calculator.html">EU VAT Calculator</a> &middot; <a href="eaa-wcag-checker.html">EAA/WCAG Checker</a> &middot; <a href="ai-llms-txt-generator.html">llms.txt Generator</a> &middot; <a href="index.html#mcp">MCP APIs</a></div></div></header>
+<main class="wrap">
+  <h1>EU-27 VAT &amp; B2B Reverse-Charge Calculator (2026 Rates)</h1>
+  <p style="color:var(--muted)">Instant Net &harr; Gross VAT calculation for all 27 European Union countries (including 2026 rates: SK 23%, CZ 21%, DE 19%, AT 20%, PL 23%, HU 27%), plus EU VAT ID format check.</p>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label for="country">EU Member State (2026 Standard Rate)</label>
+        <select id="country" onchange="calc()"></select>
+      </div>
+      <div>
+        <label for="mode">Calculation Mode</label>
+        <select id="mode" onchange="calc()">
+          <option value="add">Add VAT (Net &rarr; Gross)</option>
+          <option value="remove">Remove VAT (Gross &rarr; Net)</option>
+        </select>
+      </div>
+      <div>
+        <label for="amount">Amount (&euro;)</label>
+        <input id="amount" type="number" step="0.01" value="1000" oninput="calc()" />
+      </div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <div class="stat"><span>Net Amount (Excl. VAT)</span><strong id="outNet">&euro;1,000.00</strong></div>
+      <div class="stat"><span>VAT Amount (<span id="outRate">23</span>%)</span><strong id="outVat">&euro;230.00</strong></div>
+      <div class="stat"><span>Gross Total (Incl. VAT)</span><strong id="outGross">&euro;1,230.00</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>EU VAT ID Format Validator &amp; Reverse-Charge Clause</h2>
+    <div class="row">
+      <div>
+        <label for="vatId">Enter EU VAT ID (e.g., SK2020123456, DE123456789, CZ27082440)</label>
+        <input id="vatId" type="text" placeholder="SK2020123456" oninput="checkVat()" />
+      </div>
+      <div style="display:flex;align-items:flex-end">
+        <div id="vatRes" class="badge ok">Enter an EU VAT number to validate syntax</div>
+      </div>
+    </div>
+    <p style="color:var(--muted);margin-top:12px;font-size:.9rem"><strong>B2B Intra-EU Invoice Wording:</strong> <em>"Reverse charge — VAT accounted for by the recipient under Article 196 of EU Council Directive 2006/112/EC."</em></p>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn" href="https://apify.com/emavema/eu-company-web-intel-mcp" target="_blank" rel="noopener">Automate Live VIES Checks via API / MCP</a>
+      <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_SU1RPU8sQHU8xgWrLzg3us85QzFIAgebZLuVl0G10d0" target="_blank" rel="noopener">Offline OCR &amp; Invoice Tools (Polar.sh)</a>
+    </div>
+  </div>
+
+  <footer>&copy; 2026 EMAVema Studio &bull; <a href="index.html">All Tools &amp; MCP Servers</a> &bull; <a href="llms.txt">llms.txt</a></footer>
+</main>
+<script>
+const RATES=[["SK","Slovakia",23,/^SK\d{10}$/],["CZ","Czechia",21,/^CZ\d{8,10}$/],["DE","Germany",19,/^DE\d{9}$/],["AT","Austria",20,/^ATU\d{8}$/],["PL","Poland",23,/^PL\d{10}$/],["HU","Hungary",27,/^HU\d{8}$/],["FR","France",20,/^FR[A-Z0-9]{2}\d{9}$/],["IT","Italy",22,/^IT\d{11}$/],["ES","Spain",21,/^ES[A-Z0-9]\d{7}[A-Z0-9]$/],["NL","Netherlands",21,/^NL\d{9}B\d{2}$/],["BE","Belgium",21,/^BE0?\d{9,10}$/],["SE","Sweden",25,/^SE\d{12}$/],["DK","Denmark",25,/^DK\d{8}$/],["FI","Finland",25.5,/^FI\d{8}$/],["IE","Ireland",23,/^IE\d[A-Z0-9+*]\d{5}[A-Z]{1,2}$/],["PT","Portugal",23,/^PT\d{9}$/],["RO","Romania",19,/^RO\d{2,10}$/],["BG","Bulgaria",20,/^BG\d{9,10}$/],["HR","Croatia",25,/^HR\d{11}$/],["SI","Slovenia",22,/^SI\d{8}$/],["GR","Greece",24,/^EL\d{9}$/],["LU","Luxembourg",17,/^LU\d{8}$/],["EE","Estonia",22,/^EE\d{9}$/],["LV","Latvia",21,/^LV\d{11}$/],["LT","Lithuania",21,/^LT(\d{9}|\d{12})$/],["CY","Cyprus",19,/^CY\d{8}[A-Z]$/],["MT","Malta",18,/^MT\d{8}$/]];
+const sel=document.getElementById("country");
+RATES.forEach(([c,n,r])=>{const o=document.createElement("option");o.value=r;o.textContent=`${n} (${c}) — ${r}%`;sel.appendChild(o);});
+function fmt(v){return "€"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calc(){
+  const r=parseFloat(sel.value)||0, a=parseFloat(document.getElementById("amount").value)||0, m=document.getElementById("mode").value;
+  let net,vat,gross;
+  if(m==="add"){net=a;vat=a*(r/100);gross=net+vat;}else{gross=a;net=a/(1+r/100);vat=gross-net;}
+  document.getElementById("outRate").textContent=r;
+  document.getElementById("outNet").textContent=fmt(net);
+  document.getElementById("outVat").textContent=fmt(vat);
+  document.getElementById("outGross").textContent=fmt(gross);
+}
+function checkVat(){
+  const raw=document.getElementById("vatId").value.replace(/[^A-Za-z0-9]/g,"").toUpperCase();
+  const el=document.getElementById("vatRes");
+  if(!raw){el.className="badge ok";el.textContent="Enter an EU VAT number to validate syntax";return;}
+  const match=RATES.find(([c,n,r,rx])=>rx.test(raw));
+  if(match){el.className="badge ok";el.textContent=`VALID SYNTAX (${match[1]} / ${match[0]}) — Ready for live VIES check`;}
+  else{el.className="badge bad";el.textContent="INVALID EU VAT FORMAT — Check country prefix & digit count";}
+}
+calc();
+</script>
+</body></html>

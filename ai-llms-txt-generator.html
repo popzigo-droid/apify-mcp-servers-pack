@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free /llms.txt &amp; robots.txt AI Crawler Policy Generator (GEO 2026)</title>
+  <meta name="description" content="Generate a valid /llms.txt file and AI-search-friendly robots.txt policy for GPTBot, ClaudeBot, PerplexityBot and Google-Extended in seconds." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"llms.txt & AI Crawler robots.txt Generator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+  <style>
+:root{--bg:#0b1020;--card:#121a2f;--border:#243252;--text:#e8eefc;--muted:#9aa9c9;--blue:#5390ff;--green:#22c55e;--red:#ef4444;--amber:#f59e0b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:24px 20px}
+header{border-bottom:1px solid var(--border);background:#0d1426}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{font-weight:800;font-size:1.1rem;color:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-top:18px}
+label{display:block;font-weight:600;margin:10px 0 6px;font-size:.92rem}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--border);background:#090d19;color:#fff;font-size:.95rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.btn{display:inline-block;padding:10px 16px;border-radius:9px;border:0;font-weight:700;font-size:.92rem;background:var(--blue);color:#fff;cursor:pointer;text-align:center}
+.btn-green{background:#16a34a}.btn:hover{filter:brightness(1.08);text-decoration:none}
+.stat{background:#090d19;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.stat strong{display:block;font-size:1.55rem;color:#fff;margin-top:4px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;font-size:.8rem}
+.ok{background:rgba(34,197,94,.16);color:#86efac;border:1px solid rgba(34,197,94,.4)}
+.bad{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
+pre{background:#090d19;border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;color:#bfe0ff;font-size:.85rem}
+footer{margin-top:40px;padding:18px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.86rem}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">EMAVema Studio</a><div><a href="eu-vat-calculator.html">EU VAT Calculator</a> &middot; <a href="eaa-wcag-checker.html">EAA/WCAG Checker</a> &middot; <a href="ai-llms-txt-generator.html">llms.txt Generator</a> &middot; <a href="index.html#mcp">MCP APIs</a></div></div></header>
+<main class="wrap">
+  <h1>Free <code>/llms.txt</code> &amp; AI Search <code>robots.txt</code> Generator (GEO)</h1>
+  <p style="color:var(--muted)">Make your website readable by ChatGPT, Claude, and Perplexity AI Search. Generate a valid <code>/llms.txt</code> manifest and AI crawler policy in 10 seconds.</p>
+
+  <div class="card">
+    <div class="row">
+      <div><label>Brand / Site Name</label><input id="name" value="Acme SaaS" oninput="gen()" /></div>
+      <div><label>Domain URL</label><input id="url" value="https://example.com" oninput="gen()" /></div>
+    </div>
+    <label>Short One-Line Summary</label>
+    <input id="desc" value="Fast cloud automation and B2B analytics platform for modern engineering teams." oninput="gen()" />
+    <label>Key URLs (one per line: Title | URL)</label>
+    <textarea id="links" rows="4" oninput="gen()">Documentation | https://example.com/docs
+Pricing | https://example.com/pricing
+API Reference | https://example.com/api</textarea>
+    <label>AI Crawler Policy (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot)</label>
+    <select id="policy" onchange="gen()">
+      <option value="allow">Allow All AI Search &amp; LLM Crawlers (Recommended for GEO)</option>
+      <option value="search_only">Allow AI Search (OAI-SearchBot, PerplexityBot) / Block Training (GPTBot, CCBot)</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>Generated <code>/llms.txt</code></h2>
+    <pre id="outLlms"></pre>
+    <button class="btn" onclick="copyEl('outLlms')">Copy llms.txt</button>
+    <h2 style="margin-top:20px">Generated AI <code>robots.txt</code> Rules</h2>
+    <pre id="outRobots"></pre>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" onclick="copyEl('outRobots')">Copy robots.txt</button>
+      <a class="btn btn-green" href="https://registry.modelcontextprotocol.io/v0/servers?search=popzigo-droid" target="_blank" rel="noopener">Audit 100s of Domains Automatically via GEO MCP</a>
+    </div>
+  </div>
+
+  <footer>&copy; 2026 EMAVema Studio &bull; <a href="index.html">All Tools &amp; MCP Servers</a> &bull; <a href="llms.txt">llms.txt</a></footer>
+</main>
+<script>
+function gen(){
+  const n=document.getElementById("name").value.trim()||"My Site";
+  const u=document.getElementById("url").value.trim().replace(/\/$/,"")||"https://example.com";
+  const d=document.getElementById("desc").value.trim();
+  const rows=document.getElementById("links").value.split("\n").map(x=>x.trim()).filter(Boolean);
+  let llms=`# ${n}\n\n> ${d}\n\n## Key Pages\n`;
+  rows.forEach(r=>{const [t,l]=r.split("|").map(s=>s.trim()); llms+=`- [${t||l}](${l||u})\n`;});
+  document.getElementById("outLlms").textContent=llms;
+  const pol=document.getElementById("policy").value;
+  let rob=`User-agent: *\nAllow: /\n\n`;
+  if(pol==="allow"){
+    rob+=`User-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: ${u}/sitemap.xml\n`;
+  }else{
+    rob+=`User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nSitemap: ${u}/sitemap.xml\n`;
+  }
+  document.getElementById("outRobots").textContent=rob;
+}
+function copyEl(id){navigator.clipboard.writeText(document.getElementById(id).textContent);}
+gen();
+</script>
+</body></html>
