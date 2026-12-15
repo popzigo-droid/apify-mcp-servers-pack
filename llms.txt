@@ -1,0 +1,22 @@
+# EMAVema Studio — Production MCP Servers, n8n Templates & Offline Utilities
+
+> 5 live Streamable HTTP MCP servers indexed in the Official Model Context Protocol Registry, zero-proxy Apify B2B data APIs, ready-to-import n8n workflows, and 100% offline Windows/Android tools.
+
+## Official MCP Registry Servers
+- [llms.txt Generator & GEO AI Search Auditor MCP](https://emavema--llms-txt-geo-ai-readiness-mcp.apify.actor/mcp): Audit robots.txt for GPTBot/ClaudeBot/PerplexityBot, validate /llms.txt & JSON-LD, auto-generate /llms.txt.
+- [Google, YouTube & Amazon Keyword Research MCP](https://emavema--ema-vies-private-trial-20261206.apify.actor/mcp): Real-time autocomplete keywords, long-tail expansion, and topic demand.
+- [EU VAT (VIES), CZ ARES & Web-to-Markdown MCP](https://emavema--eu-company-web-intel-mcp.apify.actor/mcp): Live EU-27 VAT validation, Czech ARES company registry lookup, and Markdown extraction.
+- [Apple App Store & Podcast Reviews MCP](https://emavema--apple-appstore-podcast-reviews-mcp.apify.actor/mcp): Live iOS App Store reviews, ratings, top charts, and Apple Podcasts metadata.
+- [ESPN Sports Scores, Odds & Polymarket MCP](https://emavema--global-sports-scores-odds-mcp.apify.actor/mcp): Live sports scores, odds, and Polymarket probabilities.
+
+## Zero-Proxy Apify APIs & n8n Workflows
+- [Remote Tech & AI Jobs Aggregator](https://apify.com/emavema/remote-jobs-live-aggregator): 5 live remote job boards ($0.002/job).
+- [Website Tech Stack, DNS & Contacts Enricher](https://apify.com/emavema/website-techstack-dns-contact-intel): 40+ tech signatures, MX/SPF/DMARC, RDAP & contacts ($0.005/domain).
+- [EU EAA Accessibility & GDPR E-Shop Auditor](https://apify.com/emavema/eu-eaa-gdpr-eshop-auditor): WCAG 2.1 AA compliance & pre-consent GDPR tracker scanner.
+- [GitHub Repository & n8n JSON Templates](https://github.com/popzigo-droid/apify-mcp-servers-pack)
+
+## Offline Desktop & Android Utilities (Polar.sh)
+- [EMA ClipOCR AI v1.0 (€6.90)](https://buy.polar.sh/polar_cl_SU1RPU8sQHU8xgWrLzg3us85QzFIAgebZLuVl0G10d0)
+- [EMA TurboCore AI v1.0 (€4.90)](https://buy.polar.sh/polar_cl_VpYS2MyAiYZkEaIZcDMmUgncgIqiGJaBor7bs1Kx2l8)
+- [Android Pro Sensor Toolkit 6-in-1 (€4.90)](https://buy.polar.sh/polar_cl_OLhmPi5EAqCVn729ANOH8sxJSEqHPwmr5s1lz0SzqXp)
+- [EMA Pets 3D v11.0 (€2.90)](https://buy.polar.sh/polar_cl_QcW8m9n88JbfBrIFi90jOuVkrWM13XPWaA1os0qVSgp)
