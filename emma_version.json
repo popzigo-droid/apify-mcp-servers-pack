@@ -1,7 +1,7 @@
 {
-  "version": "4.1.0",
-  "release_date": "2026-12-15",
+  "version": "4.2.0",
+  "release_date": "2026-12-18",
   "download_url": "https://emavema.itch.io/monkey-emma-desksprite-ai",
   "polar_url": "https://buy.polar.sh/polar_cl_hr9nTKIDGF0dw1m6MedmcxBR9rKvXKDLnPO7r14Inbu",
-  "notes": "Emma v4.1 PRO: Normalized ambient audio (Rain/Fireplace/Forest), 1-click playful Voice TTS, banana tree hitbox fix, Check for Updates."
+  "notes": "Emma v4.2 PRO: 100% Privacy & Antivirus-Safe (Per-Monitor V2 HiDPI), Full Multi-Monitor Support, Head-Pat reactions & Lo-Fi headphones during Pomodoro, Focus Level XP badges, Confetti & 15s Demo/Clip Mode, Qwen 3.5 / Ollama local AI."
 }
